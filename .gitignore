@@ -1,41 +1,37 @@
-# === 大文件 / 数据集（7.2GB，不入库）===
-dataset/
-
-# === 模型 checkpoint ===
-*.pt
-*.pth
-*.ckpt
-
-# === 音频文件 ===
-*.wav
-*.mp3
-*.flac
-
-# === Python 缓存 ===
+# Python
 __pycache__/
 *.pyc
 *.pyo
 *.egg-info/
-.eggs/
 dist/
 build/
 
-# === IDE / 编辑器 ===
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
+# Checkpoints / model weights (large binary files)
+*.pt
+*.pth
+*.ckpt
 
-# === 系统 ===
+# Audio data (large, not needed in repo)
+dataset/
+*.wav
+
+# Test samples (audio)
+Sound_Bubble-main/test_samples/
+
+# OS files
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# === 日志 / 临时文件 ===
-*.log
-*.tmp
-output.log
+# IDE
+.vscode/
+.idea/
 
-# === 大型二进制 ===
+# PDF (large)
 *.pdf
+
+# Logs
+*.log
+
+# Trae agent temp
+.trae*
