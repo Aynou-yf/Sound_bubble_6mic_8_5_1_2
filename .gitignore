@@ -1,0 +1,41 @@
+# === 大文件 / 数据集（7.2GB，不入库）===
+dataset/
+
+# === 模型 checkpoint ===
+*.pt
+*.pth
+*.ckpt
+
+# === 音频文件 ===
+*.wav
+*.mp3
+*.flac
+
+# === Python 缓存 ===
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# === IDE / 编辑器 ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# === 系统 ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === 日志 / 临时文件 ===
+*.log
+*.tmp
+output.log
+
+# === 大型二进制 ===
+*.pdf
