@@ -1,16 +1,18 @@
 """
-第一阶段消融实验：MAG vs MAG+ILD vs MAG+ILD+IPD 三组特征对比。
+第一阶段消融实验：MAG / ILD / IPD / MAG+ILD / MAG+ILD+IPD 五组特征对比。
 
 目的（对应第一二阶段改进.md Step 1）：
     回答"4mic 数据里距离信息到底来自哪个特征？"
     - MAG(4ch): 纯能量/混响 → 验证能量距离
+    - ILD(3ch): 纯能量差异 → 验证 ILD 单独能力
+    - IPD(6ch): 纯相位差异 → 验证 IPD 单独能力
     - MAG+ILD(7ch): 能量+阵列差异 → 验证空间辅助
     - MAG+ILD+IPD(13ch): 论文完整特征 → 验证论文方法
 
 运行：
     python ablation.py
 输出：
-    三组实验的 test accuracy / confusion matrix / F1 汇总对比表
+    五组实验的 test accuracy / confusion matrix / F1 汇总对比表
 """
 import os
 import sys
@@ -32,6 +34,8 @@ DATA_ROOT = r"d:\ROBOT\Bubble_final _org\dataset"
 # 特征子集定义：channel indices into the 13ch feature
 #   ch 0-5: IPD (6ch), ch 6-8: ILD (3ch), ch 9-12: MAG (4ch)
 FEATURE_SETS = {
+    "IPD":          {"channels": slice(0, 6),   "n_ch": 6,  "desc": "纯相位差异"},
+    "ILD":          {"channels": slice(6, 9),   "n_ch": 3,  "desc": "纯能量差异"},
     "MAG":          {"channels": slice(9, 13),  "n_ch": 4,  "desc": "纯能量/混响"},
     "MAG+ILD":      {"channels": slice(6, 13),  "n_ch": 7,  "desc": "能量+阵列差异"},
     "MAG+ILD+IPD":  {"channels": slice(0, 13),  "n_ch": 13, "desc": "论文完整特征"},
@@ -149,7 +153,7 @@ def run_experiment(name, config, epochs=30, batch_size=64):
 
 def main():
     print("=" * 60)
-    print("第一阶段消融实验：MAG vs MAG+ILD vs MAG+ILD+IPD")
+    print("第一阶段消融实验：IPD / ILD / MAG / MAG+ILD / MAG+ILD+IPD")
     print("目的：确定 4mic 数据中距离信息来自哪个特征")
     print("=" * 60, flush=True)
 
